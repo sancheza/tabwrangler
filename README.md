@@ -125,7 +125,7 @@ Objective: Connect TabWrangler to Chrome and Firefox. Safari needs no extension.
    | Browser | Steps |
    |:--- |:--- |
    | Chrome | Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, select `extension/` |
-   | Firefox | Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, select `extension/manifest.json` |
+   | Firefox | Run `make sign-firefox`, open `about:addons`, choose **Install Add-on From File...**, select the `.xpi` in `dist/` (details: [Installation Guide](docs/installation.md)) |
    | Safari (macOS) | No extension. Allow the Automation prompt on first launch. |
 
 3. Launch:

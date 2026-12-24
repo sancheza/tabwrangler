@@ -48,10 +48,45 @@ Objective: Install the unpacked Manifest V3 companion extension in your browser.
 > Chrome may show the warning `'background.scripts' requires manifest version of 2 or lower`. It is harmless. The manifest lists both `service_worker` (used by Chrome) and `scripts` (used by Firefox) so one extension folder works in every browser. Each browser ignores the key it does not support.
 
 ### Mozilla Firefox:
-1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox` in your address bar.
-2. Click the **Load Temporary Add-on...** button in the top right.
-3. Select `extension/manifest.json` (or paste the path from your clipboard).
-> **Note:** Do **not** use `about:addons` ➔ *"Install Add-on From File..."*. Standard Firefox requires Mozilla-signed `.xpi` archives for that menu and will report a *"corrupt"* error if given an unsigned local manifest file. Unsigned extensions must be loaded via `about:debugging#/runtime/this-firefox`.
+
+Release Firefox keeps an extension across restarts only when it is a Mozilla-signed `.xpi`.
+
+**Starting Host & Directory:** the repository root, on a machine with Node.js.
+
+**Prerequisite:** addons.mozilla.org API credentials (**Tools > Manage API Keys** in the add-on developer hub), stored in `.env` in the repository root:
+
+| Variable | Value |
+|---|---|
+| `WEB_EXT_API_KEY` | JWT issuer from the API Keys page |
+| `WEB_EXT_API_SECRET` | JWT secret from the API Keys page |
+
+> [!WARNING]
+> `.env` holds credentials. It is listed in `.gitignore`; never commit it.
+
+1. Sign the extension:
+   ```bash
+   make sign-firefox
+   ```
+   Expected output:
+   ```text
+   Signed file(s) in dist/:
+   dist/<id>-1.0.22.xpi
+   ```
+   The signed file is stored in `dist/` at the repository root, named `<id>-<version>.xpi`. Mozilla can take from minutes to hours to approve a submission; the command waits.
+   > Each signing run needs a new `version` in `extension/manifest.json`. If the command times out while Mozilla is still reviewing, download the signed `.xpi` from the version's row on `https://addons.mozilla.org/developers/addons` and save it in `dist/`.
+2. Open the signed file's folder:
+   ```bash
+   open dist
+   ```
+3. In Firefox, open `about:addons`.
+4. Click the gear icon, choose **Install Add-on From File...**, and select `dist/<id>-<version>.xpi`.
+5. Click **Add** in the permission prompt.
+6. Confirm that **TabWrangler Companion** appears in the extension list. It stays after Firefox restarts.
+
+> **Temporary load (development):** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select `extension/manifest.json`. Firefox removes the add-on at the next restart.
+
+> [!NOTE]
+> Firefox shows the warning `Warning processing key: An unexpected property was found in the WebExtension manifest`. It is harmless. The `key` entry fixes the Chrome extension ID, and Firefox ignores it.
 
 ### Apple Safari:
 No extension installation is needed. Safari tabs are read and controlled directly via macOS AppleScript automation. If prompted on first launch, click **OK** in macOS System Settings to grant automation permission.

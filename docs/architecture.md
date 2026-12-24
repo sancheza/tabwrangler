@@ -8,7 +8,7 @@ This page explains what TabWrangler installs, what runs, what listens, what each
 |:--- |:--- |:--- |:--- |:--- |:--- |
 | **TabWrangler UI** (`tabwrangler`) | You (installer, download, or build) | A folder you choose, such as `~/.local/bin` | Only while you run it in a terminal | Unix socket (macOS/Linux) or `127.0.0.1:42823` (Windows) | Show tabs, send commands to browsers, read process CPU and RAM, run `osascript` for Safari |
 | **Bridge host** (`tabwrangler bridge`, the same binary) | The browser starts it. `tabwrangler setup` registers it. | The `tabwrangler` binary | While Chrome or Firefox keep the extension connected, including when the UI is closed | Nothing. It connects out to the UI's socket. | Relay messages between the browser and the UI. It has no tab logic. |
-| **Companion extension** | You (load unpacked or temporary add-on) | The `extension/` folder | While the browser runs. The browser controls the background worker's lifetime. | Nothing | List, focus, hibernate, close, reopen, and reload tabs through the `tabs` API |
+| **Companion extension** | You (load unpacked, or install the signed `.xpi` in Firefox) | The `extension/` folder | While the browser runs. The browser controls the background worker's lifetime. | Nothing | List, focus, hibernate, close, reopen, and reload tabs through the `tabs` API |
 | **Native messaging manifest** | `tabwrangler setup` | Per-browser `NativeMessagingHosts` folders, plus registry keys on Windows | Never runs. It is a file the browser reads. | Nothing | Tell the browser which program to start and which extension IDs may start it |
 | **Safari automation** | Nothing to install | macOS built-in `osascript` | Each refresh or action, while the UI runs | Nothing | List, focus, close, and open Safari tabs |
 
@@ -139,7 +139,7 @@ To remove TabWrangler: delete the binary, delete the manifests and registry keys
 | Another program running as you can talk to the UI | It can read the token (same user), connect, register as a browser, and return fake tab lists | Same trust level as any program running as you, which can already read your browser's files. Out of scope in [SECURITY.md](../SECURITY.md). |
 | Other users on the machine | Socket and token are owner-only | `0600` modes and a restrictive umask at creation |
 | Another extension or website | Cannot reach the socket. Only the registered extension IDs can start the bridge host. | Browser-enforced manifest allowlist |
-| Unpacked extension | Loaded in developer mode, so there is no store review or automatic update. Firefox removes temporary add-ons when it restarts. | Reload after upgrades. See [Upgrading](upgrading.md). |
+| Unpacked extension | Loaded in developer mode, so there is no store review or automatic update. A signed `.xpi` persists across Firefox restarts; a temporary add-on does not. | Reinstall or reload after upgrades. See [Upgrading](upgrading.md). |
 | Installer without checksum | `install.sh` trusts the HTTPS download | Use `tabwrangler --update`, or compare against `SHA256SUMS` yourself |
 | Log file growth | The log rotates at 5 MB and keeps one previous file for up to 3 days | Delete either file at any time. They contain no tab titles or URLs. |
 | Safari scripting | Automation permission lets the terminal app control Safari | Revoke in System Settings → Privacy & Security → Automation |

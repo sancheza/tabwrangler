@@ -1,4 +1,4 @@
-.PHONY: all build build-windows package-windows build-all checksums test clean
+.PHONY: all build build-windows package-windows build-all checksums test clean sign-firefox
 
 BINARY_NAME=tabwrangler
 VERSION=1.0.22
@@ -34,6 +34,9 @@ checksums:
 
 test:
 	go test -v ./...
+
+sign-firefox:
+	./scripts/sign-firefox.sh
 
 clean:
 	rm -f $(BINARY_NAME) $(BINARY_NAME).exe

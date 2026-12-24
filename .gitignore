@@ -21,3 +21,14 @@ outputs/
 assets/*.contact.png
 assets/*.review.md
 assets/*.transcript.json
+
+# Credentials
+.env
+.env.*
+
+# Firefox signing upload state
+extension/.amo-upload-uuid
+
+# Private files (never commit internal/sensitive docs or configs)
+private-*
+priv-*

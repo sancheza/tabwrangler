@@ -59,7 +59,8 @@ Confirm the installed version after upgrading:
 
 When an upgrade updates the companion WebExtension in `extension/`:
 - **Chrome:** Open `chrome://extensions` and click the **Reload** (circular arrow) icon on the TabWrangler Companion card.
-- **Firefox:** Open `about:debugging#/runtime/this-firefox` and click **Reload** under TabWrangler Companion.
+- **Firefox (signed `.xpi`):** Run `make sign-firefox` with a higher `version` in `extension/manifest.json`, then install the new `.xpi` from `dist/` through `about:addons` > **Install Add-on From File...**.
+- **Firefox (temporary load):** Open `about:debugging#/runtime/this-firefox` and click **Reload** under TabWrangler Companion.
 - **Safari:** No action required; native automation updates with the CLI binary.
 
 > [!NOTE]
